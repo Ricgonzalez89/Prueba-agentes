@@ -1,0 +1,149 @@
+// Corporate color tokens for Banco Universitario
+$bu-navy-dark: #071529;
+$bu-navy: #0b1f3a;
+$bu-navy-light: #132d54;
+$bu-gold: #c9a227;
+$bu-gold-soft: #e5c76b;
+
+// Override Bootstrap 5 theme variables before importing Bootstrap
+$primary: $bu-navy;
+$secondary: $bu-gold;
+$body-color: #0f172a;
+$border-radius-lg: 0.85rem;
+
+@import 'bootstrap/scss/bootstrap';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+html {
+  scroll-behavior: smooth;
+}
+
+.bu-header {
+  background-color: rgba(8, 24, 46, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba($bu-gold, 0.28);
+}
+
+.bu-nav-link {
+  color: #e2e8f0 !important;
+  transition: color 0.18s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $bu-gold-soft !important;
+  }
+}
+
+.bu-nav-cta {
+  border: 1px solid rgba($bu-gold, 0.65);
+  color: $bu-gold-soft !important;
+  border-radius: 0.5rem;
+  transition: background-color 0.18s ease, color 0.18s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $bu-gold;
+    color: $bu-navy-dark !important;
+  }
+}
+
+.bu-hero-bg {
+  background:
+    radial-gradient(circle at 85% 15%, rgba($bu-gold, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 12% 28%, rgba(36, 77, 138, 0.38) 0%, transparent 48%),
+    linear-gradient(160deg, $bu-navy-dark 0%, $bu-navy 48%, #102b4f 100%);
+}
+
+.bu-badge-pill {
+  background-color: rgba($bu-gold, 0.15);
+  color: $bu-gold-soft;
+  border: 1px solid rgba($bu-gold, 0.38);
+}
+
+.bu-btn-gold {
+  background-color: $bu-gold !important;
+  border-color: $bu-gold !important;
+  color: $bu-navy-dark !important;
+  font-weight: 700;
+
+  &:hover,
+  &:focus-visible {
+    background-color: #d9b645 !important;
+    border-color: #d9b645 !important;
+    color: $bu-navy-dark !important;
+  }
+}
+
+.bu-btn-outline-light {
+  border: 2px solid rgba(#ffffff, 0.82) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+
+  &:hover,
+  &:focus-visible {
+    background-color: #ffffff !important;
+    color: $bu-navy !important;
+  }
+}
+
+.bu-gold-divider {
+  height: 2px;
+  width: 8rem;
+  background: linear-gradient(90deg, $bu-gold, $bu-gold-soft, transparent);
+}
+
+.bu-anchor-section {
+  scroll-margin-top: 5rem;
+}
+
+.bu-about-card {
+  border: 0;
+  border-top: 4px solid $bu-gold;
+  border-radius: 0.85rem;
+}
+
+.bu-about-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  background-color: $bu-navy;
+  color: $bu-gold-soft;
+}
+
+.bu-service-card {
+  background-color: rgba(15, 42, 77, 0.92) !important;
+  border: 1px solid rgba(#ffffff, 0.15) !important;
+  border-radius: 0.85rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    border-color: rgba($bu-gold, 0.65) !important;
+    transform: translateY(-2px);
+  }
+}
+
+.bu-service-index {
+  width: 2rem;
+  height: 2rem;
+  background-color: rgba($bu-gold, 0.15);
+  color: $bu-gold-soft;
+}
+
+.bu-footer {
+  background-color: #061224;
+  border-top: 1px solid rgba($bu-gold, 0.3);
+}
+
+.bu-social-link {
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: rgba(#ffffff, 0.06);
+  border: 1px solid rgba(#ffffff, 0.16);
+  color: #e2e8f0;
+  transition: border-color 0.18s ease, color 0.18s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $bu-gold;
+    color: $bu-gold-soft;
+  }
+}
