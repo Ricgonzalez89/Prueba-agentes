@@ -1,14 +1,24 @@
+@use 'sass:color';
+
 // Corporate color tokens for Banco Universitario
-$bu-navy-dark: #071529;
-$bu-navy: #0b1f3a;
-$bu-navy-light: #132d54;
-$bu-gold: #c9a227;
-$bu-gold-soft: #e5c76b;
+$bu-primary: #085f63;
+$bu-secondary: #49beb7;
+$bu-accent: $bu-secondary;
+$bu-bg: #ffffff;
+$bu-font: #000000;
+
+// Derived shades (hover, borders, tints and transparency only)
+$bu-primary-dark: color.mix(#000, $bu-primary, 14%);
+$bu-secondary-dark: color.mix(#000, $bu-secondary, 12%);
+$bu-secondary-soft: color.mix(#fff, $bu-secondary, 86%);
 
 // Override Bootstrap 5 theme variables before importing Bootstrap
-$primary: $bu-navy;
-$secondary: $bu-gold;
-$body-color: #0f172a;
+$primary: $bu-primary;
+$secondary: $bu-secondary;
+$body-bg: $bu-bg;
+$body-color: $bu-font;
+$link-color: $bu-primary;
+$link-hover-color: $bu-primary-dark;
 $border-radius-lg: 0.85rem;
 
 @import 'bootstrap/scss/bootstrap';
@@ -18,78 +28,100 @@ html {
   scroll-behavior: smooth;
 }
 
+body {
+  background-color: $bu-bg;
+  color: $bu-font;
+}
+
 .bu-header {
-  background-color: rgba(8, 24, 46, 0.96);
+  background-color: rgba($bu-bg, 0.94);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba($bu-gold, 0.28);
+  border-bottom: 1px solid rgba($bu-primary, 0.14);
+  box-shadow: 0 1px 2px rgba($bu-font, 0.04);
 }
 
 .bu-nav-link {
-  color: #e2e8f0 !important;
-  transition: color 0.18s ease;
+  color: $bu-font !important;
+  border-bottom: 2px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
 
   &:hover,
   &:focus-visible {
-    color: $bu-gold-soft !important;
+    color: $bu-primary !important;
+    border-bottom-color: $bu-secondary;
   }
 }
 
 .bu-nav-cta {
-  border: 1px solid rgba($bu-gold, 0.65);
-  color: $bu-gold-soft !important;
+  background-color: $bu-primary;
+  border: 1px solid $bu-primary;
+  color: #ffffff !important;
   border-radius: 0.5rem;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 
   &:hover,
   &:focus-visible {
-    background-color: $bu-gold;
-    color: $bu-navy-dark !important;
+    background-color: $bu-primary-dark;
+    border-color: $bu-primary-dark;
+    color: #ffffff !important;
   }
 }
 
 .bu-hero-bg {
   background:
-    radial-gradient(circle at 85% 15%, rgba($bu-gold, 0.16) 0%, transparent 42%),
-    radial-gradient(circle at 12% 28%, rgba(36, 77, 138, 0.38) 0%, transparent 48%),
-    linear-gradient(160deg, $bu-navy-dark 0%, $bu-navy 48%, #102b4f 100%);
+    radial-gradient(circle at 85% 12%, rgba($bu-secondary, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 10% 25%, rgba($bu-primary, 0.09) 0%, transparent 48%),
+    $bu-bg;
 }
 
 .bu-badge-pill {
-  background-color: rgba($bu-gold, 0.15);
-  color: $bu-gold-soft;
-  border: 1px solid rgba($bu-gold, 0.38);
+  background-color: $bu-secondary-soft;
+  color: $bu-primary;
+  border: 1px solid rgba($bu-secondary, 0.45);
 }
 
-.bu-btn-gold {
-  background-color: $bu-gold !important;
-  border-color: $bu-gold !important;
-  color: $bu-navy-dark !important;
+.bu-badge-dot {
+  width: 8px;
+  height: 8px;
+  background-color: $bu-secondary;
+}
+
+.bu-btn-primary {
+  background-color: $bu-primary !important;
+  border-color: $bu-primary !important;
+  color: #ffffff !important;
   font-weight: 700;
 
   &:hover,
   &:focus-visible {
-    background-color: #d9b645 !important;
-    border-color: #d9b645 !important;
-    color: $bu-navy-dark !important;
+    background-color: $bu-primary-dark !important;
+    border-color: $bu-primary-dark !important;
+    color: #ffffff !important;
   }
 }
 
-.bu-btn-outline-light {
-  border: 2px solid rgba(#ffffff, 0.82) !important;
-  color: #ffffff !important;
+.bu-btn-outline-primary {
+  background-color: transparent !important;
+  border: 2px solid $bu-primary !important;
+  color: $bu-primary !important;
   font-weight: 600;
 
   &:hover,
   &:focus-visible {
-    background-color: #ffffff !important;
-    color: $bu-navy !important;
+    background-color: $bu-primary !important;
+    color: #ffffff !important;
   }
 }
 
-.bu-gold-divider {
+.bu-eyebrow {
+  color: $bu-primary;
+  letter-spacing: 0.12em;
+}
+
+.bu-accent-divider {
   height: 2px;
   width: 8rem;
-  background: linear-gradient(90deg, $bu-gold, $bu-gold-soft, transparent);
+  background: linear-gradient(90deg, $bu-primary, $bu-secondary, transparent);
 }
 
 .bu-anchor-section {
@@ -97,26 +129,32 @@ html {
 }
 
 .bu-about-card {
-  border: 0;
-  border-top: 4px solid $bu-gold;
+  border: 1px solid rgba($bu-primary, 0.1);
+  border-top: 4px solid $bu-secondary;
   border-radius: 0.85rem;
+  background-color: $bu-bg;
 }
 
 .bu-about-icon {
   width: 2.75rem;
   height: 2.75rem;
-  background-color: $bu-navy;
-  color: $bu-gold-soft;
+  background-color: $bu-primary;
+  color: #ffffff;
+}
+
+.bu-list-bullet {
+  color: $bu-secondary;
 }
 
 .bu-service-card {
-  background-color: rgba(15, 42, 77, 0.92) !important;
-  border: 1px solid rgba(#ffffff, 0.15) !important;
+  background-color: $bu-bg !important;
+  border: 1px solid rgba($bu-primary, 0.12) !important;
   border-radius: 0.85rem;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 
   &:hover {
-    border-color: rgba($bu-gold, 0.65) !important;
+    border-color: rgba($bu-secondary, 0.85) !important;
+    box-shadow: 0 0.75rem 1.5rem rgba($bu-primary, 0.12);
     transform: translateY(-2px);
   }
 }
@@ -124,26 +162,45 @@ html {
 .bu-service-index {
   width: 2rem;
   height: 2rem;
-  background-color: rgba($bu-gold, 0.15);
-  color: $bu-gold-soft;
+  background-color: $bu-secondary-soft;
+  color: $bu-primary;
 }
 
 .bu-footer {
-  background-color: #061224;
-  border-top: 1px solid rgba($bu-gold, 0.3);
+  background-color: $bu-bg;
+  border-top: 1px solid rgba($bu-primary, 0.15);
+}
+
+.bu-footer-link {
+  color: $bu-font;
+  transition: color 0.18s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $bu-primary;
+  }
+}
+
+.bu-contact-icon {
+  color: $bu-primary;
 }
 
 .bu-social-link {
   width: 2.5rem;
   height: 2.5rem;
-  background-color: rgba(#ffffff, 0.06);
-  border: 1px solid rgba(#ffffff, 0.16);
-  color: #e2e8f0;
+  background-color: $bu-secondary-soft;
+  border: 1px solid rgba($bu-primary, 0.18);
+  color: $bu-primary;
   transition: border-color 0.18s ease, color 0.18s ease;
 
   &:hover,
   &:focus-visible {
-    border-color: $bu-gold;
-    color: $bu-gold-soft;
+    border-color: $bu-secondary;
+    color: $bu-secondary-dark;
   }
+}
+
+.bu-modal-highlight {
+  background-color: $bu-secondary-soft;
+  border-color: rgba($bu-secondary, 0.4) !important;
 }

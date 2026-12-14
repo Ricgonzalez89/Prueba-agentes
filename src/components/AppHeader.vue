@@ -20,10 +20,10 @@ function closeNav() {
 
 <template>
   <BNavbar
-    data-bs-theme="dark"
+    data-bs-theme="light"
     toggleable="md"
     sticky="top"
-    class="bu-header navbar-dark py-2"
+    class="bu-header py-2"
   >
     <div class="container">
       <BNavbarBrand to="/#top" class="py-0">

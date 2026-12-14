@@ -39,7 +39,7 @@ const currentContent = computed(() => {
     <p class="text-secondary-emphasis small lh-lg mb-3">
       {{ currentContent.body }}
     </p>
-    <div class="p-3 rounded-3 bg-light border small fw-medium text-primary mb-4">
+    <div class="bu-modal-highlight p-3 rounded-3 border small fw-medium text-primary mb-4">
       {{ currentContent.highlight }}
     </div>
     <div class="d-flex justify-content-end">

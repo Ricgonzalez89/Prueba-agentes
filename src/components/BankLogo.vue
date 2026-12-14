@@ -22,24 +22,24 @@ defineProps({
         width="36"
         height="36"
         rx="8"
-        fill="#0B1F3A"
-        stroke="#C9A227"
+        fill="#085F63"
+        stroke="#49BEB7"
         stroke-width="2"
       />
-      <path d="M20 8L31 13.5V15.5H9V13.5L20 8Z" fill="#C9A227" />
+      <path d="M20 8L31 13.5V15.5H9V13.5L20 8Z" fill="#49BEB7" />
       <rect x="11.5" y="17.5" width="3" height="10.5" rx="1" fill="#FFFFFF" />
       <rect x="18.5" y="17.5" width="3" height="10.5" rx="1" fill="#FFFFFF" />
       <rect x="25.5" y="17.5" width="3" height="10.5" rx="1" fill="#FFFFFF" />
-      <rect x="9" y="29.5" width="22" height="2.5" rx="1" fill="#C9A227" />
+      <rect x="9" y="29.5" width="22" height="2.5" rx="1" fill="#49BEB7" />
     </svg>
     <div class="lh-sm">
-      <span class="d-block fw-bold text-white" :class="compact ? 'fs-6' : 'fs-5'">
+      <span class="d-block fw-bold" :class="compact ? 'fs-6' : 'fs-5'">
         Banco Universitario
       </span>
       <span
         v-if="!compact"
-        class="d-block text-uppercase"
-        style="font-size: 0.68rem; letter-spacing: 0.14em; color: #e5c76b"
+        class="d-block text-uppercase text-primary"
+        style="font-size: 0.68rem; letter-spacing: 0.14em"
       >
         Solidez y Futuro
       </span>

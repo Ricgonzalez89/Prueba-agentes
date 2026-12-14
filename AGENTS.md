@@ -41,7 +41,7 @@ src/
 ├── router/
 │   └── index.js              # Vue Router configuration
 ├── styles/
-│   └── main.scss             # Navy (#0b1f3a) & gold (#c9a227) SASS theme
+│   └── main.scss             # Light SASS theme: teal (#085f63) & aqua (#49beb7)
 ├── views/
 │   └── HomeView.vue          # Main landing page view
 ├── App.vue
