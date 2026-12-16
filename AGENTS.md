@@ -23,6 +23,7 @@ This repository contains the static institutional landing page for **Banco Unive
    - Use **Bootstrap 5 SASS/CSS** and **BootstrapVueNext** reactive components (`BNavbar`, `BCollapse`, `BModal`, `BButton`, `BCard`, `BContainer`, `BRow`, `BCol`, etc.) registered via `createBootstrap()` in `src/main.js`.
    - Never import Bootstrap's imperative JavaScript (`bootstrap` JS bundle) or use `data-bs-*` attributes to avoid DOM conflicts with Vue 3.
 5. **Decoupled Content:** Keep institutional copy, services, navigation links, modal messages, and contact details in `src/data/bankContent.js` rather than hardcoding them in `.vue` templates.
+6. **Secrets & Sensitive Files:** Never upload, commit, push, or modify sensitive files intended to be kept out of GitHub (for example, `.env` files, `*.pem`/`*.key`, `opencode.json`/`opencode.jsonc`, credentials, or other secret-bearing files). Do not alter `.gitignore` in any way that would stop Git from ignoring sensitive files. Never hardcode secrets in source code (API keys, database passwords, access tokens, or similar credentials); use environment variables or an approved secret-management mechanism instead.
 
 ## Project Structure
 
